@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZX700 Archive Repository — Verified Build Download</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-muted: #f1f5f9;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --primary: #111827;
+      --primary-hover: #1e293b;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --success: #047857;
+      --success-bg: #ecfdf5;
+      --success-border: #a7f3d0;
+      --warning: #b45309;
+      --warning-bg: #fffbeb;
+      --warning-border: #fde68a;
+      --radius: 10px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .navbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-logo {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--primary);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+    .brand-text strong {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--text);
+    }
+    .brand-text span {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+    .nav-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--success);
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .main-col { display: flex; flex-direction: column; gap: 1.25rem; }
+    .side-col { display: flex; flex-direction: column; gap: 1.25rem; }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .panel-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.8rem;
+      margin-bottom: 1rem;
+    }
+    .panel-header h1 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.015em;
+    }
+    .panel-header h2 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .panel-header p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-top: 0.2rem;
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      margin-bottom: 1.15rem;
+    }
+    .step-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.28rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .step-circle {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+    .step-item.active .step-circle {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .step-item.active { color: var(--accent); }
+    .step-item.done .step-circle {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+    .step-item.done { color: var(--success); }
+
+    .progress-bar {
+      width: 100%;
+      height: 4px;
+      background: var(--surface-muted);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1.15rem;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 20%;
+      background: var(--accent);
+      transition: width 0.35s ease;
+    }
+
+    .form-group { margin-bottom: 1.1rem; }
+    .form-group label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      margin-bottom: 0.38rem;
+    }
+    .form-group select {
+      width: 100%;
+      padding: 0.68rem 0.85rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .form-group select:focus {
+      outline: 2px solid rgba(29, 78, 216, 0.2);
+      border-color: var(--accent);
+    }
+    .form-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.35rem;
+    }
+
+    .status-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      border: 1px solid #bfdbfe;
+      margin-bottom: 0.95rem;
+    }
+    .status-box.ready {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+    .status-box .status-title {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .status-box .status-sub {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .ad-pointer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.15rem;
+      color: var(--accent);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      user-select: none;
+    }
+    .ad-arrow {
+      width: 22px;
+      height: 26px;
+      fill: var(--accent);
+      animation: arrowBounce 0.9s ease-in-out infinite;
+    }
+    @keyframes arrowBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
+    }
+
+    .ad-zone {
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      border-radius: 8px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+      text-align: center;
+    }
+    .ad-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .banner-wrap {
+      position: relative;
+      width: 176px;
+      min-height: 616px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: #fff;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .banner-mount {
+      width: 160px;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .click-trigger {
+      position: absolute;
+      inset: 0;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      z-index: 2;
+    }
+    .click-trigger.started { pointer-events: none; }
+
+    .sponsor-card {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 1.1rem 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      text-align: left;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .sponsor-card:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+    }
+    .sponsor-card strong { display: block; font-size: 0.92rem; color: var(--text); }
+    .sponsor-card span { display: block; font-size: 0.8rem; color: var(--text-secondary); }
+    .sponsor-action {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .script-slot {
+      width: 100%;
+      min-height: 165px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      cursor: pointer;
+    }
+    .script-slot:hover { border-color: var(--accent); }
+    .slot-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+    }
+    .slot-note { font-size: 0.78rem; color: var(--text-muted); word-break: break-all; }
+
+    .btn {
+      width: 100%;
+      padding: 0.82rem 1rem;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease;
+    }
+    .btn:hover:not(.disabled) { background: var(--primary-hover); }
+    .btn.btn-accent { background: var(--accent); }
+    .btn.btn-accent:hover:not(.disabled) { background: #1e40af; }
+    .btn.disabled {
+      background: #e2e8f0;
+      color: #64748b;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+      margin-top: 0.6rem;
+    }
+    .btn-outline:hover { background: var(--surface-muted); }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+    }
+    .spec-table tr { border-bottom: 1px solid var(--border); }
+    .spec-table tr:last-child { border-bottom: 0; }
+    .spec-table th {
+      text-align: left;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 0.55rem 0;
+      width: 40%;
+    }
+    .spec-table td {
+      font-weight: 600;
+      color: var(--text);
+      padding: 0.55rem 0;
+      word-break: break-word;
+    }
+
+    .guide-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+    .guide-list li {
+      display: flex;
+      gap: 0.7rem;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+    .guide-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--surface-muted);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: 0.74rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+    .guide-list strong { color: var(--text); display: block; font-size: 0.87rem; }
+
+    .tool-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+    .tool-list li {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .tool-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .tool-list strong { color: var(--text); font-size: 0.83rem; }
+
+    details.faq {
+      border-bottom: 1px solid var(--border);
+      padding: 0.72rem 0;
+    }
+    details.faq:last-child { border-bottom: 0; padding-bottom: 0; }
+    details.faq summary {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+    details.faq p {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-top: 0.35rem;
+    }
+
+    .notice-box {
+      font-size: 0.8rem;
+      color: var(--warning);
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      border-radius: 8px;
+      padding: 0.75rem 0.9rem;
+    }
+
+    .download-ready-box {
+      text-align: center;
+      padding: 0.5rem 0;
+    }
+    .check-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success);
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.75rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 1.4rem 1.25rem;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 780px) {
+      .container { grid-template-columns: 1fr; }
+      .nav-inner { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#page-1" class="brand">
+        <div class="brand-logo" aria-hidden="true">ZX</div>
+        <div class="brand-text">
+          <strong>ZX700 GAMER Repository</strong>
+          <span>Verified Classic Free Fire Archive</span>
+        </div>
+      </a>
+      <div class="nav-status">
+        <span class="status-dot"></span>
+        <span>Mirror Online · Direct MediaFire</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="main-col">
+      <section class="panel">
+        <div class="panel-header">
+          <h1 id="pageTitle">Step 1 of 5 — Select Build &amp; Verify</h1>
+          <p>Click the advertisement below to verify this step and unlock your MediaFire download link.</p>
+        </div>
+
+        <div class="stepper" id="stepper"></div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+        <div id="gateView">
+          <div class="form-group" id="pickerWrap">
+            <label for="apkSelect">Archive Build</label>
+            <select id="apkSelect"></select>
+            <div class="form-hint" id="apkMeta"></div>
+          </div>
+
+          <div class="status-box" id="statusBox">
+            <div>
+              <div class="status-title" id="instructionText">Select your build and click the sponsor unit below.</div>
+              <div class="status-sub" id="statusSub">Step verification activates automatically after clicking the ad.</div>
+            </div>
+          </div>
+
+          <div class="ad-pointer" id="adPointer" aria-hidden="true">
+            <span>Click ad below</span>
+            <svg class="ad-arrow" viewBox="0 0 24 28"><path d="M10 0h4v17h6l-8 11-8-11h6V0z" /></svg>
+          </div>
+
+          <div class="ad-zone" id="adZoneContainer">
+            <span class="ad-label" id="pointerLabel">Advertisement</span>
+
+            <!-- Step 1: accountut.com script -->
+            <div class="script-slot hidden" id="slotPage1" role="button" tabindex="0"></div>
+
+            <!-- Step 2: bellnewyork.org native ad -->
+            <div class="script-slot hidden" id="slotPage2" role="button" tabindex="0"></div>
+
+            <!-- Step 3: 160x600 Banner (direct mount) -->
+            <div class="banner-wrap hidden" id="bannerBox">
+              <button type="button" class="click-trigger" id="bannerTrigger" aria-label="Click advertisement to verify"></button>
+              <div class="banner-mount" id="bannerMount"></div>
+            </div>
+
+            <!-- Step 4: ardance.org direct link card -->
+            <a class="sponsor-card hidden" id="giftAdCard" href="#" target="_blank" rel="noopener noreferrer">
+              <div>
+                <strong>Sponsored Offer — Step 4</strong>
+                <span>Click to open the sponsor link and verify this step.</span>
+              </div>
+              <span class="sponsor-action">Open Link</span>
+            </a>
+
+            <!-- Step 5: bellnewyork.org/14 script -->
+            <div class="script-slot hidden" id="slotPage5" role="button" tabindex="0"></div>
+          </div>
+
+          <button type="button" class="btn btn-accent hidden" id="continueBtn" style="margin-top:1.1rem;">Continue to Next Step</button>
+        </div>
+
+        <div id="downloadView" class="hidden download-ready-box">
+          <div class="check-badge">✓</div>
+          <h2 style="font-size:1.3rem; margin-bottom:0.35rem;">Verification Complete</h2>
+          <p id="finalFileName" style="font-size:0.88rem; color:var(--text-secondary); margin-bottom:1.2rem;">2022 old free fire New Version_v2.zip</p>
+
+          <a class="btn btn-accent" id="mediafireLink" href="#" target="_blank" rel="noopener noreferrer">
+            Download from MediaFire
+          </a>
+          <p id="downloadNotice" style="font-size:0.78rem; color:var(--text-muted); margin-top:0.65rem;">
+            One-time session link. To download another build, restart from Step 1.
+          </p>
+          <button type="button" class="btn btn-outline" id="restartForAnotherBtn">
+            Start Over for Another Build
+          </button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Installation Instructions</h2>
+          <p>Follow these steps after downloading your archive package from MediaFire.</p>
+        </div>
+        <ol class="guide-list">
+          <li>
+            <span class="guide-num">1</span>
+            <div>
+              <strong>Verify Device Architecture</strong>
+              Choose 32-bit (armeabi-v7a) for older devices or 64-bit (armeabi-v8a) for modern Android phones.
+            </div>
+          </li>
+          <li>
+            <span class="guide-num">2</span>
+            <div>
+              <strong>Extract Archive Files</strong>
+              For ZIP packages (such as the 2022 build), extract the contents using your file manager or ZArchiver before installing.
+            </div>
+          </li>
+          <li>
+            <span class="guide-num">3</span>
+            <div>
+              <strong>Enable Unknown Sources</strong>
+              In Android Settings under Security or Apps, allow your file manager to install packages from outside the Play Store.
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="ad-zone" id="extraBottomAdZone">
+        <span class="ad-label">Sponsored Banner · Footer Slot</span>
+        <div id="extraBottomAdMount" style="font-size:0.78rem; color:var(--text-muted); padding:0.6rem 0;">
+          Optional footer ad slot — configure via <code>AD_CONFIG.extraBottomBannerSrc</code>
+        </div>
+      </section>
+    </div>
+
+    <aside class="side-col">
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Creator &amp; Owner</h2>
+          <p>Repository attribution from your page configuration.</p>
+        </div>
+        <table class="spec-table">
+          <tr><th>Creator / Channel</th><td>ZX700 GAMER</td></tr>
+          <tr><th>Portal</th><td>APKHub Repository</td></tr>
+          <tr><th>Hosting</th><td>MediaFire Direct Links</td></tr>
+          <tr><th>Contact</th><td>Not published in page source</td></tr>
+        </table>
+      </section>
+
+      <section class="panel" id="infoCardA"></section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Tools &amp; Integrations</h2>
+          <p>What this page uses and what can be connected.</p>
+        </div>
+        <ul class="tool-list">
+          <li>
+            <strong>Client-Side Gate &amp; Lock</strong>
+            <span>Vanilla HTML/CSS/JS with <code>sessionStorage</code> for the one-click download lock and hash routing.</span>
+          </li>
+          <li>
+            <strong>Ad Slot Manager (<code>AD_CONFIG</code>)</strong>
+            <span>Direct-mounted <code>atOptions</code> banner plus dynamic <code>&lt;script&gt;</code> injection mapped in order 1 → 5.</span>
+          </li>
+          <li>
+            <strong>Optional External Tools</strong>
+            <span>File export (CSV/PDF/DOCX), Drive/Gmail/Calendar, or analytics can be added via separate integrations—none are wired here.</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="notice-box">
+        <strong>Session Policy:</strong> Each unlocked MediaFire link is valid for one click per browser session. Refreshing after unlocking or clicking "Start Over" will reset the gate to Step 1.
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <details class="faq">
+          <summary>Why is verification required?</summary>
+          <p>Sponsor verification keeps the archive repository free and covers hosting and mirror maintenance.</p>
+        </details>
+        <details class="faq">
+          <summary>Which build should I choose?</summary>
+          <p>If your phone is newer, select 64-bit (armeabi-v8a). For older devices or emulators, 32-bit (armeabi-v7a) is usually best.</p>
+        </details>
+        <details class="faq">
+          <summary>Why does the button say "Link Used"?</summary>
+          <p>To prevent automated scraping, each link locks after one click. Use "Start Over for Another Build" to unlock a new one.</p>
+        </details>
+      </section>
+    </aside>
+  </main>
+
+  <footer>
+    &copy; 2026 ZX700 GAMER Repository &middot; All files hosted on MediaFire &middot; Terms &middot; Privacy &middot; DMCA
+  </footer>
+
+  <script>
+    const AD_CONFIG = {
+      page1Script: {
+        label: "Sponsor Slot · Step 1",
+        src: "https://accountut.com/1/9a22bcc3fd9e4fb8b5e0bf74065a38d1"
+      },
+      page2Native: {
+        containerId: "container-d4ac2121190694682cb7acbf5c7fc151",
+        src: "https://bellnewyork.org/21/d4ac2121190694682cb7acbf5c7fc151"
+      },
+      page3Banner: {
+        key: "88a7c485025a969665c41af3e5450b6a",
+        src: "https://bellnewyork.org/22/88a7c485025a969665c41af3e5450b6a",
+        width: 160,
+        height: 600
+      },
+      sponsorDirectUrl: "https://ardance.org/4/0f83c56865ad51994fe264df2227a975",
+      page5Script: {
+        label: "Sponsor Slot · Step 5",
+        src: "https://bellnewyork.org/14/91ffc01a759b055c3ad7be7358d2da8e"
+      },
+      extraBottomBannerSrc: ""
+    };
+
+    const MEDIAFIRE_OPTIONS = [
+      {
+        id: "ff-2022",
+        label: "Old free fire 2022",
+        file: "2022 old free fire New Version_v2.zip",
+        format: "ZIP Archive",
+        arch: "Universal (Extract First)",
+        url: "https://www.mediafire.com/file/6ygobbxsuaj5ohi/2022+old+free+fire+New+Version_v2.zip/file"
+      },
+      {
+        id: "ff-2020",
+        label: "Old free fire 2020",
+        file: "Old_free_fire_2020._From_Zx700gamer",
+        format: "Archive Package",
+        arch: "Classic Build",
+        url: "https://www.mediafire.com/file/26r0zrb1h2nhumx/Old_free_fire_2020._From_Zx700gamer/file"
+      },
+      {
+        id: "ff-2025",
+        label: "Old freefire 2025",
+        file: "HZ_FF25_v8_20261124.apk",
+        format: "APK Installer",
+        arch: "Android Build",
+        url: "https://www.mediafire.com/file/aq5ih30kbz2z4j7/HZ_FF25_v8_20261124.apk/file"
+      },
+      {
+        id: "ff-2022-32bit",
+        label: "Old free fire 32 bit 2022",
+        file: "ff22lan-single-armeabi-v7a.apk",
+        format: "APK (32-bit)",
+        arch: "armeabi-v7a",
+        url: "https://www.mediafire.com/file/bcl2w8oh7oxl3b6/ff22lan-single-armeabi-v7a.apk/file"
+      },
+      {
+        id: "ff-2022-64bit",
+        label: "Old freefire 64 bit 2022",
+        file: "ff22lan-single-armeabi-v8a.apk",
+        format: "APK (64-bit)",
+        arch: "armeabi-v8a",
+        url: "https://www.mediafire.com/file/nx1xr7saec6dyka/ff22lan-single-armeabi-v8a.apk/file"
+      }
+    ];
+
+    const CLAIMED_KEY = "apkhub_mediafire_claimed";
+    const WAIT_MS = 10000;
+
+    const PAGES = {
+      1: { title: "Step 1 of 5 — Select Build & Verify", instruction: "Select your build and click the sponsor unit below.", pointerLabel: "Advertisement · Script Slot 1", buttonText: "Continue to Step 2", adType: "page1" },
+      2: { title: "Step 2 of 5 — Native Verification", instruction: "Click the native sponsor unit below to verify.", pointerLabel: "Advertisement · Native Slot 2", buttonText: "Continue to Step 3", adType: "page2" },
+      3: { title: "Step 3 of 5 — Banner Verification", instruction: "Click the sponsor banner below to verify.", pointerLabel: "Advertisement · 160×600 Banner", buttonText: "Continue to Step 4", adType: "banner" },
+      4: { title: "Step 4 of 5 — Direct Sponsor Link", instruction: "Click the sponsored offer card below to verify.", pointerLabel: "Advertisement · Direct Link", buttonText: "Continue to Step 5", adType: "direct" },
+      5: { title: "Step 5 of 5 — Final Verification", instruction: "Click the final sponsor unit below to unlock.", pointerLabel: "Advertisement · Script Slot 5", buttonText: "Unlock MediaFire Download", adType: "page5" }
+    };
+
+    const apkSelect = document.getElementById("apkSelect");
+    const apkMeta = document.getElementById("apkMeta");
+    const finalFileName = document.getElementById("finalFileName");
+    const mediafireLink = document.getElementById("mediafireLink");
+    const downloadNotice = document.getElementById("downloadNotice");
+    const infoCardA = document.getElementById("infoCardA");
+    const statusBox = document.getElementById("statusBox");
+    const statusSub = document.getElementById("statusSub");
+    const adPointer = document.getElementById("adPointer");
+    const progressFill = document.getElementById("progressFill");
+    const stepper = document.getElementById("stepper");
+    const adZoneContainer = document.getElementById("adZoneContainer");
+
+    const gateView = document.getElementById("gateView");
+    const downloadView = document.getElementById("downloadView");
+    const pageTitle = document.getElementById("pageTitle");
+    const instructionText = document.getElementById("instructionText");
+    const pickerWrap = document.getElementById("pickerWrap");
+    const pointerLabel = document.getElementById("pointerLabel");
+    const slotPage1 = document.getElementById("slotPage1");
+    const slotPage2 = document.getElementById("slotPage2");
+    const bannerBox = document.getElementById("bannerBox");
+    const bannerMount = document.getElementById("bannerMount");
+    const bannerTrigger = document.getElementById("bannerTrigger");
+    const giftAdCard = document.getElementById("giftAdCard");
+    const slotPage5 = document.getElementById("slotPage5");
+    const continueBtn = document.getElementById("continueBtn");
+    const restartForAnotherBtn = document.getElementById("restartForAnotherBtn");
+
+    giftAdCard.href = AD_CONFIG.sponsorDirectUrl;
+
+    if (AD_CONFIG.extraBottomBannerSrc) {
+      const mount = document.getElementById("extraBottomAdMount");
+      mount.innerHTML = "";
+      const s = document.createElement("script");
+      s.async = true;
+      s.setAttribute("data-cfasync", "false");
+      s.src = AD_CONFIG.extraBottomBannerSrc;
+      mount.appendChild(s);
+    }
+
+    let selectedApk = MEDIAFIRE_OPTIONS[0];
+    let currentPage = 1;
+    let gateStarted = false;
+    let waitTimeout = null;
+
+    function isClaimed() {
+      try { return sessionStorage.getItem(CLAIMED_KEY) === "1"; } catch (_) { return false; }
+    }
+    function setClaimed(val) {
+      try {
+        if (val) sessionStorage.setItem(CLAIMED_KEY, "1");
+        else sessionStorage.removeItem(CLAIMED_KEY);
+      } catch (_) {}
+    }
+
+    function syncDownloadLockUi() {
+      const claimed = isClaimed();
+      mediafireLink.classList.toggle("disabled", claimed);
+      mediafireLink.setAttribute("aria-disabled", claimed ? "true" : "false");
+      if (claimed) {
+        mediafireLink.textContent = "MediaFire Link Used";
+        downloadNotice.textContent = "This one-time link has been opened. Click below to start from Step 1 for another build.";
+      } else {
+        mediafireLink.textContent = "Download from MediaFire";
+        downloadNotice.textContent = "One-time session link. To download another build, restart from Step 1.";
+      }
+    }
+
+    function syncApkSelection(id) {
+      selectedApk = MEDIAFIRE_OPTIONS.find((item) => item.id === id) || MEDIAFIRE_OPTIONS[0];
+      apkSelect.value = selectedApk.id;
+      apkMeta.textContent = `File: ${selectedApk.file} (${selectedApk.format})`;
+      finalFileName.textContent = selectedApk.file;
+      mediafireLink.href = selectedApk.url;
+      infoCardA.innerHTML = `
+        <div class="panel-header">
+          <h2>File Information</h2>
+        </div>
+        <table class="spec-table">
+          <tr><th>Build</th><td>${selectedApk.label}</td></tr>
+          <tr><th>Format</th><td>${selectedApk.format}</td></tr>
+          <tr><th>Architecture</th><td>${selectedApk.arch}</td></tr>
+          <tr><th>Host</th><td>MediaFire</td></tr>
+          <tr><th>Filename</th><td>${selectedApk.file}</td></tr>
+        </table>
+      `;
+    }
+
+    apkSelect.innerHTML = MEDIAFIRE_OPTIONS.map((o) => `<option value="${o.id}">${o.label}</option>`).join("");
+    apkSelect.addEventListener("change", (e) => syncApkSelection(e.target.value));
+
+    function mountBannerAd() {
+      const b = AD_CONFIG.page3Banner;
+      bannerMount.innerHTML = "";
+      window.atOptions = {
+        key: b.key,
+        format: "iframe",
+        height: b.height,
+        width: b.width,
+        params: {}
+      };
+      const s = document.createElement("script");
+      s.type = "text/javascript";
+      s.setAttribute("data-cfasync", "false");
+      s.src = b.src;
+      bannerMount.appendChild(s);
+    }
+
+    function clearScriptSlots() {
+      [slotPage1, slotPage2, slotPage5].forEach((el) => {
+        el.innerHTML = "";
+        el.classList.add("hidden");
+      });
+      bannerMount.innerHTML = "";
+    }
+
+    function mountDedicatedSlot(pageNum) {
+      clearScriptSlots();
+      if (pageNum === 1) {
+        slotPage1.classList.remove("hidden");
+        slotPage1.innerHTML = `<span class="slot-tag">${AD_CONFIG.page1Script.label}</span><div id="ad-mount-1"></div><span class="slot-note">Click to open sponsor and verify</span>`;
+        const s = document.createElement("script");
+        s.setAttribute("data-cfasync", "false");
+        s.src = AD_CONFIG.page1Script.src;
+        slotPage1.querySelector("#ad-mount-1").appendChild(s);
+      } else if (pageNum === 2) {
+        slotPage2.classList.remove("hidden");
+        slotPage2.innerHTML = `<span class="slot-tag">Native Ad · Step 2</span><div id="${AD_CONFIG.page2Native.containerId}"></div><span class="slot-note">Click to open sponsor and verify</span>`;
+        const s = document.createElement("script");
+        s.async = true;
+        s.setAttribute("fetchpriority", "high");
+        s.setAttribute("data-cfasync", "false");
+        s.src = AD_CONFIG.page2Native.src;
+        slotPage2.insertBefore(s, slotPage2.querySelector(`#${AD_CONFIG.page2Native.containerId}`));
+      } else if (pageNum === 5) {
+        slotPage5.classList.remove("hidden");
+        slotPage5.innerHTML = `<span class="slot-tag">${AD_CONFIG.page5Script.label}</span><div id="ad-mount-5"></div><span class="slot-note">Click to open sponsor and verify</span>`;
+        const s = document.createElement("script");
+        s.setAttribute("data-cfasync", "false");
+        s.src = AD_CONFIG.page5Script.src;
+        slotPage5.querySelector("#ad-mount-5").appendChild(s);
+      }
+    }
+
+    function renderStepper(activePage, doneAll = false) {
+      progressFill.style.width = doneAll ? "100%" : `${activePage * 20}%`;
+      stepper.innerHTML = [1, 2, 3, 4, 5].map((n) => {
+        const isDone = doneAll || n < activePage;
+        const isActive = !doneAll && n === activePage;
+        const cls = isDone ? "done" : isActive ? "active" : "";
+        return `<div class="step-item ${cls}"><div class="step-circle">${isDone ? "✓" : n}</div><span>Step ${n}</span></div>`;
+      }).join("");
+    }
+
+    function hideAllAds() {
+      bannerBox.classList.add("hidden");
+      giftAdCard.classList.add("hidden");
+      clearScriptSlots();
+    }
+
+    function loadPage(pageNum) {
+      if (pageNum === 1) setClaimed(false);
+      const cfg = PAGES[pageNum] || PAGES[1];
+      currentPage = pageNum;
+      clearTimeout(waitTimeout);
+      gateStarted = false;
+
+      gateView.classList.remove("hidden");
+      downloadView.classList.add("hidden");
+      pickerWrap.classList.toggle("hidden", pageNum !== 1);
+      adZoneContainer.classList.remove("hidden");
+      adPointer.classList.remove("hidden");
+      renderStepper(pageNum, false);
+
+      pageTitle.textContent = cfg.title;
+      instructionText.textContent = cfg.instruction;
+      statusSub.textContent = "Step verification activates automatically after clicking the ad.";
+      pointerLabel.textContent = cfg.pointerLabel;
+      continueBtn.textContent = cfg.buttonText;
+      statusBox.classList.remove("ready");
+
+      continueBtn.classList.add("hidden");
+      bannerTrigger.classList.remove("started");
+      hideAllAds();
+
+      if (cfg.adType === "banner") {
+        bannerBox.classList.remove("hidden");
+        mountBannerAd();
+      } else if (cfg.adType === "direct") {
+        giftAdCard.classList.remove("hidden");
+      } else {
+        mountDedicatedSlot(pageNum);
+      }
+
+      location.hash = `page-${pageNum}`;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showDownloadView() {
+      clearTimeout(waitTimeout);
+      gateView.classList.add("hidden");
+      downloadView.classList.remove("hidden");
+      pageTitle.textContent = "Download Unlocked";
+      renderStepper(5, true);
+      syncDownloadLockUi();
+      location.hash = "download";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function triggerGateWait(openSponsor = true) {
+      if (gateStarted) return;
+      gateStarted = true;
+      bannerTrigger.classList.add("started");
+      if (openSponsor) window.open(AD_CONFIG.sponsorDirectUrl, "_blank", "noopener,noreferrer");
+
+      statusSub.textContent = "Checking sponsor verification...";
+
+      waitTimeout = setTimeout(() => {
+        statusBox.classList.add("ready");
+        instructionText.textContent = "Step verified. You may continue to the next step.";
+        statusSub.textContent = "Verification complete.";
+        adPointer.classList.add("hidden");
+        hideAllAds();
+        adZoneContainer.classList.add("hidden");
+        continueBtn.classList.remove("hidden");
+      }, WAIT_MS);
+    }
+
+    slotPage1.addEventListener("click", () => triggerGateWait(true));
+    slotPage2.addEventListener("click", () => triggerGateWait(true));
+    bannerTrigger.addEventListener("click", () => triggerGateWait(true));
+    giftAdCard.addEventListener("click", () => triggerGateWait(false));
+    slotPage5.addEventListener("click", () => triggerGateWait(true));
+
+    continueBtn.addEventListener("click", () => (currentPage < 5 ? loadPage(currentPage + 1) : showDownloadView()));
+
+    mediafireLink.addEventListener("click", (e) => {
+      if (isClaimed()) {
+        e.preventDefault();
+        return;
+      }
+      setClaimed(true);
+      syncDownloadLockUi();
+    });
+
+    restartForAnotherBtn.addEventListener("click", () => {
+      setClaimed(false);
+      loadPage(1);
+    });
+
+    window.addEventListener("hashchange", () => {
+      if (location.hash === "#download") return showDownloadView();
+      const match = /^#page-([1-5])$/.exec(location.hash);
+      if (match) {
+        const target = Number(match[1]);
+        if (target !== currentPage || !downloadView.classList.contains("hidden")) loadPage(target);
+      }
+    });
+
+    syncApkSelection(MEDIAFIRE_OPTIONS[0].id);
+    const initialMatch = /^#page-([1-5])$/.exec(location.hash);
+    if (location.hash === "#download") showDownloadView();
+    else loadPage(initialMatch ? Number(initialMatch[1]) : 1);
+  </script>
+</body>
+</html>
